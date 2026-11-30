@@ -1,0 +1,19 @@
+{
+  "name": "repo-herald",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub repo events announced in Discord by a 1Claw automation: no server, no Actions",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/herald.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file=.env --test test/smoke.test.ts",
+    "deploy": "node --env-file=.env src/herald.ts deploy",
+    "runs": "node --env-file=.env src/herald.ts runs"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.7"
+  }
+}

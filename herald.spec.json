@@ -1,0 +1,70 @@
+{
+  "steps": [
+    {
+      "type": "http",
+      "name": "ping",
+      "skip_if": "{{trigger.hook.type}} != Repository",
+      "url": "__DISCORD_WEBHOOK_URL__",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "username": "repo-herald",
+        "content": "🔔 Now watching **{{trigger.repository.full_name}}**",
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "on_error": {
+        "action": "retry",
+        "max_attempts": 3,
+        "backoff_secs": 2
+      }
+    },
+    {
+      "type": "http",
+      "name": "star",
+      "skip_if": "{{trigger.action}} != created",
+      "url": "__DISCORD_WEBHOOK_URL__",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "username": "repo-herald",
+        "content": "⭐ **{{trigger.sender.login}}** starred **{{trigger.repository.full_name}}** (now {{trigger.repository.stargazers_count}} ⭐)",
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "on_error": {
+        "action": "retry",
+        "max_attempts": 3,
+        "backoff_secs": 2
+      }
+    },
+    {
+      "type": "http",
+      "name": "fork",
+      "skip_if": "{{trigger.forkee.fork}} != true",
+      "url": "__DISCORD_WEBHOOK_URL__",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "username": "repo-herald",
+        "content": "🍴 **{{trigger.sender.login}}** forked **{{trigger.repository.full_name}}** into {{trigger.forkee.full_name}}",
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "on_error": {
+        "action": "retry",
+        "max_attempts": 3,
+        "backoff_secs": 2
+      }
+    }
+  ]
+}
