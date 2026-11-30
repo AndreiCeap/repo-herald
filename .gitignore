@@ -1,0 +1,9 @@
+node_modules/
+.env*
+!.env.example
+.1claw/
+.claude/
+CLAUDE.md
+AGENTS.md
+__pycache__/
+.venv/
