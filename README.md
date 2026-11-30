@@ -44,7 +44,9 @@ $ npm run runs
 2026-11-30T17:37:40  completed_with_skips  webhook   ping     ← "🔔 Now watching AndreiCeap/repo-herald"
 ```
 
-<!-- screenshot of the Discord channel goes here -->
+What lands in Discord (the ping, then the star):
+
+![repo-herald posting in Discord](docs/discord.png)
 
 ## Setup
 
